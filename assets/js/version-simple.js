@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// v77 (Bento : « Autre service ») · v76 (Bento : ressources du pitch) · v75 (Décider : aides (i) ciblées) · v74 (Décider focalisé depuis Repérer / fiche) · v73 (semaines du calendrier) · v72 (Pascal : « Pilotage et temps gagné » en panneau) · v68.4 (Bento : vidéo de présentation) · v68.3 (mention « Brouillon à relire avant import » masquée) · v68.2 (« Autre » hors des listes : mêmes totaux partout) · v68.1 (« Voir la spécification » → Décider) · v68 (Décider en 4 étapes, fiche en familles, accords singulier/pluriel) · v67.15 (Repérer : pictos des 3 indicateurs, réponse retenue sous « Validé ») · v67.14 (Pascal : PDF / mail au titre, 3 liens en panneau latéral) · v67.13 (header « RH · Assistant irritants » en version simple) · v67.12 (Repérer : Actualiser à gauche des icônes d'export) · v67.11 (Bento + boucle de l'assistant ; onglet Réglages seulement depuis le Bento) · v67.10 (Bento : Liens + Affichage ; fiche sans « Voir la spécification » ; « Améliorer dans la durée ») · v67.9.1 (correctif : Décider bloqué par un état mémorisé ancien) · v67.9 (contradicteur replié, Suivre → Revue des agents IA en panneau) · v67.8 (Décider : filtre Essentiel/Tous, allègements, bouton skill aligné) · v67.7 (panneau latéral Tendances / Tableau de bord) · v67.6 (Repérer : colonne Confiance, colonnes resserrées) · v67.5 (Repérer : filtre Essentiel/Tous, PDF et mail ; interrupteur seulement dans le Bento) · v67.4 (Bento allégé, simple par défaut) · v67.3 (relecture Oui/Non) · v67.2 (réponse au mail dans Décider) · v67.1 : interrupteur « Version simple / Version complète » (Julien et Direction)
+// v78 (note en étoiles : Décider et fiche irritant) · v77 (Bento : « Autre service ») · v76 (Bento : ressources du pitch) · v75 (Décider : aides (i) ciblées) · v74 (Décider focalisé depuis Repérer / fiche) · v73 (semaines du calendrier) · v72 (Pascal : « Pilotage et temps gagné » en panneau) · v68.4 (Bento : vidéo de présentation) · v68.3 (mention « Brouillon à relire avant import » masquée) · v68.2 (« Autre » hors des listes : mêmes totaux partout) · v68.1 (« Voir la spécification » → Décider) · v68 (Décider en 4 étapes, fiche en familles, accords singulier/pluriel) · v67.15 (Repérer : pictos des 3 indicateurs, réponse retenue sous « Validé ») · v67.14 (Pascal : PDF / mail au titre, 3 liens en panneau latéral) · v67.13 (header « RH · Assistant irritants » en version simple) · v67.12 (Repérer : Actualiser à gauche des icônes d'export) · v67.11 (Bento + boucle de l'assistant ; onglet Réglages seulement depuis le Bento) · v67.10 (Bento : Liens + Affichage ; fiche sans « Voir la spécification » ; « Améliorer dans la durée ») · v67.9.1 (correctif : Décider bloqué par un état mémorisé ancien) · v67.9 (contradicteur replié, Suivre → Revue des agents IA en panneau) · v67.8 (Décider : filtre Essentiel/Tous, allègements, bouton skill aligné) · v67.7 (panneau latéral Tendances / Tableau de bord) · v67.6 (Repérer : colonne Confiance, colonnes resserrées) · v67.5 (Repérer : filtre Essentiel/Tous, PDF et mail ; interrupteur seulement dans le Bento) · v67.4 (Bento allégé, simple par défaut) · v67.3 (relecture Oui/Non) · v67.2 (réponse au mail dans Décider) · v67.1 : interrupteur « Version simple / Version complète » (Julien et Direction)
 // ---------------------------------------------------------------------------
 // Version complète = le site exactement comme avant (choix par défaut).
 // Version simple = un « sous-site » reprenant la maquette « ACIA simplifié » :
@@ -147,6 +147,12 @@
     ".vs-opts input{display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}",
     ".vs-stack > * + *{margin-top:16px}",
     ".vs-etape:has(.vs-i-bulle){overflow:visible}",
+    ".vs-reco{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}",
+    ".vs-reco .st{font-size:20px;letter-spacing:1px;line-height:1}.vs-reco .on{color:#f5b301}.vs-reco .off{color:#ddd6e8}",
+    ".vs-reco .lib{text-transform:none;letter-spacing:0;font-size:12px;font-weight:700;color:#8a5a00;background:#fff3cf;border:1px solid #f0d27a;border-radius:5px;padding:2px 7px}",
+    ".vs-i-bulle.d{left:auto;right:-8px}.vs-i-bulle.d:before{left:auto;right:14px}.vs-i-bulle ul{margin:6px 0 0;padding:0;list-style:none}.vs-i-bulle li{margin:3px 0}",
+    ".vs-tl{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}",
+    ".fi-head .vs-tl .fi-title{margin:0}",
     ".vs-i-w{position:relative;display:inline-block;vertical-align:middle;margin-left:6px}",
     ".vs-i{width:20px;height:20px;border-radius:50%;border:1px solid #b9a8d6;background:#fff;color:#4b2882;font:italic 700 12px/18px Georgia,serif;padding:0;cursor:pointer}",
     ".vs-i[aria-expanded=true]{background:#4b2882;color:#fff;border-color:#4b2882}",
@@ -346,6 +352,30 @@
   function lien(tab, texte, cible) { return '<button class="vs-lien" onclick="' + (PANNEAUX[tab] ? "vsPanneau(\'" + tab + "\')" : "setTab(\'" + tab + "\')") + '"><span>' + esc(texte) + "</span><small>" + esc(cible) + " →</small></button>"; }
 
   // ---------------------------------------------------------------- Décider
+  // v78 : note en étoiles (1 à 5) = dernière « Satisfaction de la RH » saisie dans la Revue des agents IA
+  // (collection revues_agents, lecture seule). Pas de revue saisie : étoiles grises « Pas encore noté ».
+  const NOTE_LIB = ["Pas encore noté", "À désactiver", "À corriger", "À examiner", "À surveiller", "Conforme aux attentes"];
+  function noteCalc(code) {
+    const fb = window.ACIA_FB && window.ACIA_FB.revues_agents;
+    const L = fb && fb.statut === "ok" ? fb.docs.filter(function (r) { return r.code === code && typeof r.satisfaction === "number"; }) : [];
+    if (!L.length) return { n: 0, v: null, mois: "" };
+    const der = L.reduce(function (a, r) { return !a || String(r.mois) > String(a.mois) ? r : a; }, null);
+    const n = Math.max(1, Math.min(5, Math.round(der.satisfaction)));
+    return { n: n, v: der.satisfaction, mois: der.mois || "" };
+  }
+  function recoHtml(code) {
+    // Note affichée seulement si la réponse validée est automatique (Automatiser, ou Assister avec l'agent IA).
+    const dv = decisionDe(code);
+    if (!dv || dv.statut !== "VALIDE" || (dv.reponse !== "AUTOMATISER" && dv.reponse !== "ASSISTER")) return "";
+    const R = noteCalc(code), id = "reco_" + code, o = state.vsAide === id;
+    return '<span class="vs-reco"><span class="st" role="img" aria-label="' + (R.v === null ? "Pas encore noté" : "Note " + R.n + " sur 5") + '"><span class="on">' + "★".repeat(R.n) + '</span><span class="off">' + "★".repeat(5 - R.n) + "</span></span>" +
+      '<span class="lib"' + (R.v === null ? ' style="background:#eef0f4;color:#4a5160;border-color:#d5d9e2"' : "") + ">" + esc(NOTE_LIB[R.n]) + "</span>" +
+      '<span class="vs-i-w" style="margin-left:0"><button type="button" class="vs-i" aria-expanded="' + o + '" aria-label="Détail de la note" title="Détail de la note" onclick="vsAide(event,\'' + id + '\')">i</button>' +
+      (o ? '<span class="vs-i-bulle d" role="tooltip">' + (R.v === null
+        ? "<b>Pas encore noté.</b><br>La note vient de la « Satisfaction de la RH » saisie par le HRBP dans la Revue des agents IA. Aucune revue n'est saisie pour cet irritant."
+        : "<b>Note : " + esc(String(R.v).replace(".", ",")) + " / 5</b>" + (R.mois ? " (revue " + esc(R.mois) + ")" : "") + "<br>Satisfaction de la RH saisie par le HRBP dans la Revue des agents IA.") +
+        '<ul style="margin-top:6px">' + [5, 4, 3, 2, 1].map(function (k) { return '<li style="color:' + (k === R.n ? "#ffd54d" : "#cfc3e3") + '">' + "★".repeat(k) + " " + esc(NOTE_LIB[k]) + "</li>"; }).join("") + "</ul></span>" : "") + "</span></span>";
+  }
   // v75 : bulles d'aide (i) ciblées de l'écran Décider (clic pour ouvrir / fermer, Échap ou clic ailleurs).
   const AIDES_DEC = {"filtre": "« Essentiel » : irritants à examiner (3 signaux ou plus sur les 2 dernières semaines) sans décision, plus ceux déjà validés. « Tous les irritants » : tout irritant signalé ou décidé.", "objection": "Facultatif : vous pouvez décider sans demander d'objection.", "reponses": "Choisissez la réponse la plus simple qui suffit : Simplifier (sans IA) avant Automatiser (règle fixe), avant Assister (agent IA, un humain valide).", "statut": "Valider met la réponse en place à partir de la semaine choisie dans « Plus d'options » ; Suivre comparera les signaux avant et après cette semaine. À surveiller : pas encore de réponse. Écarter : pas un vrai irritant.", "relecture": "Par défaut, un humain relit chaque message avant envoi. « Non » laisse l'agent envoyer seul : c'est un écart au garde-fou, suivi dans la revue des agents."};
   function aideI(id) {
@@ -401,7 +431,7 @@
       return '<button aria-pressed="' + (stat === s.id) + '" onclick="vsStat(\'' + c + "','" + s.id + '\')">' + (LIB[s.id] || s.label) + "</button>";
     }).join("") + "</div>";
     // v68 : quatre étapes numérotées, même en-tête : constat, objection de l'IA, décision, mise en œuvre.
-    const constat = '<div class="spech3" style="margin:0">' + esc(l.label) + "</div>" +
+    const constat = '<div class="vs-tl"><div class="spech3" style="margin:0">' + esc(l.label) + "</div>" + recoHtml(c) + "</div>" +
       '<p style="margin:6px 0 0;font-size:14px"><b>' + sig(l.p.total) + "</b> " + esc(sourceDe(c)) + "</p>" +
       (conf.action ? '<p class="vs-et-note">' + badge("b-violet", "IA") + " Proposition de l'assistant : " + esc(conf.action) + "</p>" : "") +
       '<a href="#" class="pick-fiche" onclick="ouvrirFiche(\'' + c + '\', false);return false">Ouvrir la fiche de l\'irritant →</a>';
@@ -950,6 +980,16 @@
   };
   window.aciaFbMisAJour = aciaFbMisAJour;
 
+  // v78 : note en étoiles à droite du titre de la fiche irritant (version simple seulement).
+  if (typeof viewFicheIrritant === "function") {
+    const ficheOrigine = viewFicheIrritant;
+    viewFicheIrritant = function () {
+      const h = ficheOrigine.apply(this, arguments);
+      if (!actif() || !state.ficheCode) return h;
+      const etoiles = recoHtml(state.ficheCode);
+      return etoiles ? h.replace(/(<div class="fi-title">[\s\S]*?<\/div>)/, '<div class="vs-tl">$1' + etoiles + "</div>") : h;
+    };
+  }
   // Depuis la fiche irritant, « Décider » reste dans la version simple.
   if (typeof ficheDecider === "function") {
     const ficheDeciderOrigine = ficheDecider;
