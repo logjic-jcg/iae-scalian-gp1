@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// v78.1 (attestation employeur : 5 étoiles de démo) · v78 (note en étoiles : Décider et fiche irritant) · v77 (Bento : « Autre service ») · v76 (Bento : ressources du pitch) · v75 (Décider : aides (i) ciblées) · v74 (Décider focalisé depuis Repérer / fiche) · v73 (semaines du calendrier) · v72 (Pascal : « Pilotage et temps gagné » en panneau) · v68.4 (Bento : vidéo de présentation) · v68.3 (mention « Brouillon à relire avant import » masquée) · v68.2 (« Autre » hors des listes : mêmes totaux partout) · v68.1 (« Voir la spécification » → Décider) · v68 (Décider en 4 étapes, fiche en familles, accords singulier/pluriel) · v67.15 (Repérer : pictos des 3 indicateurs, réponse retenue sous « Validé ») · v67.14 (Pascal : PDF / mail au titre, 3 liens en panneau latéral) · v67.13 (header « RH · Assistant irritants » en version simple) · v67.12 (Repérer : Actualiser à gauche des icônes d'export) · v67.11 (Bento + boucle de l'assistant ; onglet Réglages seulement depuis le Bento) · v67.10 (Bento : Liens + Affichage ; fiche sans « Voir la spécification » ; « Améliorer dans la durée ») · v67.9.1 (correctif : Décider bloqué par un état mémorisé ancien) · v67.9 (contradicteur replié, Suivre → Revue des agents IA en panneau) · v67.8 (Décider : filtre Essentiel/Tous, allègements, bouton skill aligné) · v67.7 (panneau latéral Tendances / Tableau de bord) · v67.6 (Repérer : colonne Confiance, colonnes resserrées) · v67.5 (Repérer : filtre Essentiel/Tous, PDF et mail ; interrupteur seulement dans le Bento) · v67.4 (Bento allégé, simple par défaut) · v67.3 (relecture Oui/Non) · v67.2 (réponse au mail dans Décider) · v67.1 : interrupteur « Version simple / Version complète » (Julien et Direction)
+// v79 (Pascal : temps gagné selon la réponse apportée) · v78.1 (attestation employeur : 5 étoiles de démo) · v78 (note en étoiles : Décider et fiche irritant) · v77 (Bento : « Autre service ») · v76 (Bento : ressources du pitch) · v75 (Décider : aides (i) ciblées) · v74 (Décider focalisé depuis Repérer / fiche) · v73 (semaines du calendrier) · v72 (Pascal : « Pilotage et temps gagné » en panneau) · v68.4 (Bento : vidéo de présentation) · v68.3 (mention « Brouillon à relire avant import » masquée) · v68.2 (« Autre » hors des listes : mêmes totaux partout) · v68.1 (« Voir la spécification » → Décider) · v68 (Décider en 4 étapes, fiche en familles, accords singulier/pluriel) · v67.15 (Repérer : pictos des 3 indicateurs, réponse retenue sous « Validé ») · v67.14 (Pascal : PDF / mail au titre, 3 liens en panneau latéral) · v67.13 (header « RH · Assistant irritants » en version simple) · v67.12 (Repérer : Actualiser à gauche des icônes d'export) · v67.11 (Bento + boucle de l'assistant ; onglet Réglages seulement depuis le Bento) · v67.10 (Bento : Liens + Affichage ; fiche sans « Voir la spécification » ; « Améliorer dans la durée ») · v67.9.1 (correctif : Décider bloqué par un état mémorisé ancien) · v67.9 (contradicteur replié, Suivre → Revue des agents IA en panneau) · v67.8 (Décider : filtre Essentiel/Tous, allègements, bouton skill aligné) · v67.7 (panneau latéral Tendances / Tableau de bord) · v67.6 (Repérer : colonne Confiance, colonnes resserrées) · v67.5 (Repérer : filtre Essentiel/Tous, PDF et mail ; interrupteur seulement dans le Bento) · v67.4 (Bento allégé, simple par défaut) · v67.3 (relecture Oui/Non) · v67.2 (réponse au mail dans Décider) · v67.1 : interrupteur « Version simple / Version complète » (Julien et Direction)
 // ---------------------------------------------------------------------------
 // Version complète = le site exactement comme avant (choix par défaut).
 // Version simple = un « sous-site » reprenant la maquette « ACIA simplifié » :
@@ -151,6 +151,7 @@
     ".vs-reco .st{font-size:20px;letter-spacing:1px;line-height:1}.vs-reco .on{color:#f5b301}.vs-reco .off{color:#ddd6e8}",
     ".vs-reco .lib{text-transform:none;letter-spacing:0;font-size:12px;font-weight:700;color:#8a5a00;background:#fff3cf;border:1px solid #f0d27a;border-radius:5px;padding:2px 7px}",
     ".vs-i-bulle.d{left:auto;right:-8px}.vs-i-bulle.d:before{left:auto;right:14px}.vs-i-bulle ul{margin:6px 0 0;padding:0;list-style:none}.vs-i-bulle li{margin:3px 0}",
+    ".b-orange{background:#ffedd5;color:#9a3412;border-color:#fdba74}",
     ".vs-tl{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}",
     ".fi-head .vs-tl .fi-title{margin:0}",
     ".vs-i-w{position:relative;display:inline-block;vertical-align:middle;margin-left:6px}",
@@ -835,13 +836,37 @@
     return { n: D.length, moy: moy(D), med: med, sem: S };
   }
   function tgH(h) { return h === null ? "—" : h === 0 ? "0 h" : (h < 1 ? Math.max(1, Math.round(h * 60)) + " min" : tdbFr(h, 1) + " h"); }
+  // v79 : répartition des mails selon la réponse apportée. DÉDUITE (la base n'enregistre pas ce qui a été envoyé) :
+  // même règle que le scénario de réponse = décision VALIDE Automatiser/Assister + confiance HAUTE + mail reçu après
+  // la décision (champ maj de decisions_hrbp) et après la mise en service des réponses (25/11/2026 21h47).
+  const TG_MISE_EN_SERVICE = new Date("2026-11-25T21:47:00+01:00");
+  function tgRepart(R) {
+    const fb = window.ACIA_FB.classement_mails, F = window.ACIA_FB.fiches_specs;
+    if (!fb || fb.statut !== "ok" || !fb.docs.length || R.mailsMois === null) return null;
+    const n = { AUTO: 0, AGENT: 0, BROUILLON: 0, HRBP: 0 };
+    fb.docs.forEach(function (d) {
+      const dv = decisionDe(d.type), haute = String(d.confiance || "").toUpperCase() === "HAUTE";
+      const recu = tgDate(d.recu), dmaj = dv ? tgDate(dv.maj) : null;
+      const apres = !!(recu && dmaj && recu >= dmaj && recu >= TG_MISE_EN_SERVICE);
+      let k = "HRBP";
+      if (dv && dv.statut === "VALIDE" && haute && apres) {
+        if (dv.reponse === "AUTOMATISER") k = "AUTO";
+        else if (dv.reponse === "ASSISTER") { const f = ((F && F.docs) || []).find(function (x) { return x.id === d.type; }); k = f && f.RELECTURE === "NON" ? "AGENT" : "BROUILLON"; }
+      }
+      n[k]++;
+    });
+    const o = {}; Object.keys(n).forEach(function (k) { o[k] = n[k] / fb.docs.length * R.mailsMois; }); return o;
+  }
   function vsTempsGagne() {
     const sig = aciaSignaux();
     if (!sig.ok) return messageSansBase("Pilotage et temps gagné", sig);
     const R = roiCalcul(), Q = roiSaisies();
     const mMail = tgNum("minMail"), mCR = tgNum("minCR"), mSig = tgNum("minutes");
     const etpBase = tgNum("etp") || 1607;
-    const hMail = R.mailsMois === null || mMail === null ? null : R.mailsMois * mMail / 60;
+    const RP = tgRepart(R), rA = tgNum("repAuto") || 0, rG = tgNum("repAgent") || 0, rB = tgNum("repBrouillon") || 0;
+    const hc = function (k, r) { return !RP || mMail === null ? null : RP[k] * (mMail + r) / 60; };
+    const hAuto = hc("AUTO", rA), hAgent = hc("AGENT", rG), hBr = hc("BROUILLON", rB), hHrbp = hc("HRBP", 0);
+    const hMail = hAuto === null ? null : hAuto + hAgent + hBr + hHrbp;
     const hCR = mCR === null ? null : R.crMois * mCR / 60;
     const hSig = mSig === null ? null : R.evites * mSig / 60;
     const parts = [hMail, hCR, hSig].filter(function (x) { return x !== null; });
@@ -852,7 +877,7 @@
     const champ = function (k, ph) { return '<input inputmode="decimal" placeholder="' + ph + '" value="' + esc(state.roi[k] || "") + '" onchange="roiSet(\'' + k + '\', this.value)" style="width:72px;text-align:right">'; };
 
     // Tuile principale
-    const coul = ["#4b2882", "#9b7fd0", "#2fa36b"], libs = ["Tri de la boîte RH", "Lecture des comptes rendus", "Sollicitations évitées"], hs = [hMail, hCR, hSig];
+    const coul = ["#1f7a52", "#4b2882", "#9b7fd0", "#cfc8dc", "#e3a33a", "#2fa36b"], libs = ["Réponse automatique", "Réponse de l'agent IA", "Brouillon relu", "Mails traités par le HRBP", "Comptes rendus", "Sollicitations évitées"], hs = [hAuto, hAgent, hBr, hHrbp, hCR, hSig];
     const barre = total ? '<div style="display:flex;height:14px;border-radius:7px;overflow:hidden;background:#eee;margin:12px 0 6px">' + hs.map(function (h, i) { return h ? '<div style="width:' + (100 * h / total).toFixed(1) + '%;background:' + coul[i] + '"></div>' : ""; }).join("") + "</div>" +
       '<div class="note" style="display:flex;flex-wrap:wrap;gap:12px">' + hs.map(function (h, i) { return '<span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:' + coul[i] + ';margin-right:4px"></span>' + libs[i] + " " + tgH(h) + "</span>"; }).join("") + "</div>" : "";
     const heros = '<div class="card"><div class="kpi-h">' + tendIcone("horloge") + '<div class="spechead">Temps rendu au HRBP</div></div>' +
@@ -864,7 +889,7 @@
       barre + '<div style="margin-top:6px">' + badge("b-emerald", "volumes mesurés") + " " + badge("b-amber", "minutes : hypothèse") + "</div></div>";
     const mini = function (t, v, s, b) { return '<div class="kpi"><div class="spechead">' + esc(t) + '</div><div class="kv">' + v + '</div><div class="note">' + s + '</div><div style="margin-top:4px">' + b + "</div></div>"; };
     const minis = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
-      mini("Mails triés pour le HRBP", R.mailsMois === null ? "—" : tdbFr(R.mailsMois, 0), "par mois", mes) +
+      mini("Mails avec réponse de l'assistant", !RP ? "—" : tdbFr(RP.AUTO + RP.AGENT + RP.BROUILLON, 0) + ' <span style="font-size:15px;color:#6b6480">/ ' + tdbFr(R.mailsMois, 0) + "</span>", !RP ? "par mois" : "par mois, dont " + tdbFr(RP.AUTO + RP.AGENT, 0) + " envoyées sans intervention", badge("b-orange", "estimé")) +
       mini("Comptes rendus lus", tdbFr(R.crMois, 0), "par mois", mes) +
       mini("Sollicitations évitées", tdbFr(R.evites, 1), "par mois, baisse mesurée après décision", mes) +
       mini("Incidents des agents IA", String(Q.incidents), Q.n ? "saisis dans la Revue des agents IA" : "aucune revue saisie", Q.incidents ? badge("b-rose", "À traiter") : badge("b-emerald", "Aucun")) + "</div>";
@@ -889,12 +914,18 @@
 
     // D'où vient le temps gagné
     const ligne = function (t, s, vol, k, ph, h, b) { return "<tr><td><b>" + esc(t) + '</b><div class="note">' + esc(s) + '</div></td><td class="c">' + vol + '</td><td class="c">' + champ(k, ph) + ' min</td><td class="c"><b>' + tgH(h) + "</b></td><td>" + b + "</td></tr>"; };
+    const sous = function (c, t, s, vol, k, h) { return '<tr style="background:#faf8fd"><td style="padding-left:26px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + c + ';margin-right:6px"></span>' + esc(t) + '<div class="note" style="padding-left:16px">' + esc(s) + '</div></td><td class="c">' + (vol === null || vol === undefined || vol === false ? "—" : tdbFr(vol, 0) + (Math.round(vol) > 1 ? " mails" : " mail")) + '</td><td class="c note" style="white-space:nowrap">' + ("tri " + champ("minMail", "—") + " + réponse " + (k ? champ(k, "—") : "0") + " min").replace(/width:72px/g, "width:40px") + '</td><td class="c">' + tgH(h) + "</td><td>" + badge("b-orange", "estimé") + " × " + hyp + "</td></tr>"; };
     const detail = '<div class="card" style="margin-top:16px"><div class="kpi-h">' + tendIcone("etiquette") + '<div class="spechead">D\'où vient le temps gagné</div></div>' +
       '<div class="tw" style="margin-top:8px"><table><thead><tr><th>Tâche allégée</th><th class="c">Volume / mois</th><th class="c">Minutes gagnées par unité</th><th class="c">Temps / mois</th><th>Source</th></tr></thead><tbody>' +
-      ligne("Tri de la boîte RH", "Lire, qualifier et ranger chaque mail", R.mailsMois === null ? "—" : tdbFr(R.mailsMois, 0) + " mails", "minMail", "à saisir", hMail, mes + " × " + hyp) +
+      '<tr><td><b>Mails de la boîte RH</b><div class="note">Tri de chaque mail + réponse selon le cas (détail dessous)</div></td><td class="c">' + (R.mailsMois === null ? "—" : tdbFr(R.mailsMois, 0) + " mails") + '</td><td class="c note">' + (hMail === null || !R.mailsMois ? "—" : "moyenne " + tdbFr(hMail * 60 / R.mailsMois, 0) + " min") + '</td><td class="c"><b>' + tgH(hMail) + "</b></td><td>" + badge("b-slate", "calculé") + "</td></tr>" +
+      sous("#1f7a52", "dont réponse automatique", "« Automatiser » : texte fixe envoyé sans intervention", RP && RP.AUTO, "repAuto", hAuto) +
+      sous("#4b2882", "dont réponse envoyée par l'agent IA", "« Assister », relecture Non : l'agent rédige à partir des pages Notion et envoie", RP && RP.AGENT, "repAgent", hAgent) +
+      sous("#9b7fd0", "dont brouillon relu par le HRBP", "« Assister », relecture Oui : rédaction évitée, relecture déduite", RP && RP.BROUILLON, "repBrouillon", hBr) +
+      sous("#cfc8dc", "dont traités par le HRBP", "Pas de décision, Simplifier, À surveiller, confiance non haute, écartés", RP && RP.HRBP, null, hHrbp) +
       ligne("Lecture des comptes rendus", "Repérer les irritants dans les réunions", tdbFr(R.crMois, 0) + " CR", "minCR", "à saisir", hCR, mes + " × " + hyp) +
       ligne("Sollicitations évitées", "Baisse des signaux après une réponse validée", tdbFr(R.evites, 1) + " signal(s)", "minutes", "à saisir", hSig, mes + " × " + hyp) +
       "</tbody></table></div>" +
+      '<p class="note">' + badge("b-orange", "estimé") + " Répartition déduite de la règle du scénario de réponse (décision validée Automatiser ou Assister, confiance haute, mail reçu après la dernière modification de la décision) : la base n'enregistre pas ce qui a réellement été envoyé. Un envoi en échec ou un mail sensible (simple accusé) serait compté à tort.</p>" +
       '<p class="note">Base ETP : ' + champ("etp", "1607") + " h / an (durée légale annuelle à 35 h). Les minutes restent dans cette page et disparaissent à la fermeture. Le temps rendu ne supprime pas le travail du HRBP : il reste la validation et la décision. Le gain de qualité n'est pas valorisé.</p></div>";
 
     // Euros : écran existant, replié
